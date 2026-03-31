@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workbook Ops - User Manual | School Order Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefaf5;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Print styles for PDF export */
+        @media print {
+            .no-print, .mobile-menu-btn, .print-hide {
+                display: none !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .manual-container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .user-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        .manual-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header Section - Blue Theme */
+        .manual-header {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1e4a6b 100%);
+            color: white;
+            border-radius: 32px;
+            padding: 48px 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .manual-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .manual-header h1 i {
+            color: #f97316;
+        }
+
+        .manual-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 16px;
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #ffe8d9;
+        }
+
+        .quick-nav h3 {
+            margin-bottom: 16px;
+            color: #0f2b3d;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: #fff5eb;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #e65c1e;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border: 1px solid #ffe0cc;
+        }
+
+        .nav-btn i {
+            margin-right: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #f97316;
+            color: white;
+            border-color: #f97316;
+        }
+
+        /* User Cards */
+        .user-card {
+            background: white;
+            border-radius: 28px;
+            margin-bottom: 32px;
+            overflow: hidden;
+            border: 1px solid #ffe8d9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            padding: 24px 28px;
+            background: #ffffff;
+            border-bottom: 2px solid #fff0e6;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .card-header .role-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .card-header .role-icon.school { background: #e6f7ff; color: #1e4a6b; }
+        .card-header .role-icon.admin { background: #fff0e6; color: #f97316; }
+        .card-header .role-icon.manager { background: #fff0e6; color: #e65c1e; }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f2b3d;
+        }
+
+        .card-header .role-tag {
+            background: #fff0e6;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #e65c1e;
+        }
+
+        .card-body {
+            padding: 28px;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: #f97316;
+            color: white;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #0f2b3d;
+        }
+
+        .tip-box {
+            background: #fff9f0;
+            border-left: 4px solid #f97316;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff5f0;
+            border-left: 4px solid #f97316;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #eef7ff;
+            border-left: 4px solid #1e4a6b;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .update-box {
+            background: #fff0e6;
+            border-left: 4px solid #f97316;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+        }
+
+        .timeline-example {
+            background: #fefaf5;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ffe0cc;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #ffe8d9;
+        }
+
+        .timeline-time {
+            width: 80px;
+            font-weight: 600;
+            color: #f97316;
+        }
+
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            background: #f97316;
+            border-radius: 50%;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-pending { background: #fff0e6; color: #e65c1e; }
+        .status-approved { background: #e6f7e6; color: #2e7d32; }
+        .status-disapproved { background: #fee2e2; color: #dc2626; }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .glossary-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ffe8d9;
+        }
+
+        .glossary-table td:first-child {
+            font-weight: 600;
+            width: 160px;
+            color: #f97316;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #fefaf5 0%, #fff5eb 100%);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            margin-top: 32px;
+            border: 1px solid #ffe0cc;
+        }
+
+        .contact-info i {
+            font-size: 2rem;
+            color: #f97316;
+        }
+
+        .print-button {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+            z-index: 100;
+            transition: all 0.2s;
+        }
+
+        .print-button:hover {
+            background: #e65c1e;
+            transform: scale(1.02);
+        }
+
+        .footer-doc {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            font-size: 0.8rem;
+            border-top: 1px solid #ffe8d9;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .manual-container {
+                padding: 20px 16px;
+            }
+            .manual-header {
+                padding: 32px 24px;
+            }
+            .manual-header h1 {
+                font-size: 1.8rem;
+            }
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .timeline-time {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="manual-container">
+    <!-- Header -->
+    <div class="manual-header">
+        <h1><i class="fas fa-book-open"></i> Workbook Ops User Manual</h1>
+        <p>A complete guide for ordering school workbooks, tracking deliveries, and managing inventory</p>
+        <div class="version-badge"><i class="fas fa-calendar-alt"></i> Version 2.0 | March 2026</div>
+    </div>
+
+    <!-- Quick Navigation -->
+    <div class="quick-nav no-print">
+        <h3><i class="fas fa-compass"></i> Jump to Section</h3>
+        <div class="nav-buttons">
+            <a href="#school-guide" class="nav-btn"><i class="fas fa-school"></i> School Ops Manager</a>
+            <a href="#admin-guide" class="nav-btn"><i class="fas fa-user-shield"></i> Founder's Office</a>
+            <a href="#manager-guide" class="nav-btn"><i class="fas fa-warehouse"></i> Branch Inventory Manager</a>
+            <a href="#tracking-guide" class="nav-btn"><i class="fas fa-chart-line"></i> Order Tracking</a>
+            <a href="#live-updates" class="nav-btn"><i class="fas fa-bell"></i> Live Admin Updates</a>
+            <a href="#receipt-guide" class="nav-btn"><i class="fas fa-receipt"></i> Receipt Upload</a>
+            <a href="#glossary" class="nav-btn"><i class="fas fa-book"></i> Glossary</a>
+        </div>
+    </div>
+
+    <!-- SCHOOL OPS MANAGER GUIDE -->
+    <div id="school-guide" class="user-card">
+        <div class="card-header">
+            <div class="role-icon school"><i class="fas fa-school"></i></div>
+            <div>
+                <h2>School Operations Manager Guide</h2>
+                <div class="role-tag">How to place and track workbook orders</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p><strong>Welcome!</strong> As a School Operations Manager, you can order workbooks for your students and track the delivery status in real-time. The total cost is calculated automatically in the backend based on current pricing—you do not need to calculate or enter it manually.</p>
+            
+            <h3 style="margin: 24px 0 16px 0;"><i class="fas fa-shopping-cart"></i> How to Place an Order</h3>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Login to Your School Dashboard</strong>
+                        <p>Use the credentials provided by your school administrator. After login, you'll see the Order Placement Form.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Fill in Order Details</strong>
+                        <p>Select your school name, grade (e.g., Grade 5), book type (Workbook), subject (Science), term, and workbook name. Enter the quantity needed.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Click "Place Order"</strong>
+                        <p>Your order is submitted. You'll receive an order number (e.g., #1001) and confirmation message. The total cost is calculated automatically by the system.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="info-box">
+                <i class="fas fa-calculator"></i> <strong>Note:</strong> Total cost is calculated in the backend based on current workbook pricing. You do not need to enter or calculate the cost manually.
+            </div>
+
+            <div class="update-box">
+                <i class="fas fa-bell"></i> <strong>Live Admin Updates:</strong> You can see real-time updates when the Founder's Office approves or disapproves your order. The status will change instantly in your dashboard.
+            </div>
+        </div>
+    </div>
+
+    <!-- FOUNDER'S OFFICE (ADMIN) GUIDE -->
+    <div id="admin-guide" class="user-card">
+        <div class="card-header">
+            <div class="role-icon admin"><i class="fas fa-user-shield"></i></div>
+            <div>
+                <h2>Founder's Office Guide</h2>
+                <div class="role-tag">Order approval, disapproval, and receipt verification</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p>As a member of the Founder's Office, you review and approve or disapprove school orders. Your decisions are instantly visible to School Operations Managers in real-time.</p>
+            
+            <h3 style="margin: 24px 0 16px 0;"><i class="fas fa-clipboard-list"></i> Reviewing Orders</h3>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Login to Admin Dashboard</strong>
+                        <p>Use your Founder's Office credentials (e.g., admin@onmyowntechnology.com).</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>View Pending Orders</strong>
+                        <p>The dashboard shows all orders awaiting your decision with order ID, school name, items, quantity, and total cost.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Approve or Disapprove</strong>
+                        <p>Click "Approve" to accept the order, or "Disapprove" to reject it with a reason. The School Operations Manager will see your decision immediately.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="info-box">
+                <i class="fas fa-magic"></i> <strong>Automatic Stock Sourcing:</strong> When you approve an order, the system automatically checks stock availability at the delivery branch. If insufficient stock, it finds the nearest warehouse with available stock and creates a stock transfer automatically.
+            </div>
+
+            <h3 style="margin: 24px 0 16px 0;"><i class="fas fa-receipt"></i> Verifying Delivery Receipts</h3>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Navigate to Completed Orders</strong>
+                        <p>After dispatch, the Branch Inventory Manager uploads a delivery receipt.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Review Receipt</strong>
+                        <p>Click on the order to view the uploaded receipt (PDF or image). Verify that delivery was completed correctly.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Confirm Receipt</strong>
+                        <p>Click "Confirm Receipt & Complete Order" to finalize the order. The school receives a confirmation email.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="tip-box">
+                <i class="fas fa-check-circle"></i> <strong>Important:</strong> Orders are not marked as "Completed" until you verify the receipt. Your approval or disapproval status is instantly visible to School Operations Managers in their live tracking dashboard.
+            </div>
+        </div>
+    </div>
+
+    <!-- BRANCH INVENTORY MANAGER GUIDE -->
+    <div id="manager-guide" class="user-card">
+        <div class="card-header">
+            <div class="role-icon manager"><i class="fas fa-warehouse"></i></div>
+            <div>
+                <h2>Branch Inventory Manager Guide</h2>
+                <div class="role-tag">Dispatch orders and upload receipts</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p>Branch Inventory Managers handle stock transfers from warehouses and dispatch orders to schools from their respective branch locations.</p>
+            
+            <h3 style="margin: 24px 0 16px 0;"><i class="fas fa-truck"></i> Dispatch Orders to Schools</h3>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>Login to Inventory Manager Dashboard</strong>
+                        <p>Use your branch credentials (e.g., Sneha Patil for Pune branch: sneha.patil@onmyowntechnology.com).</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>View "Ready to Dispatch" Orders</strong>
+                        <p>Orders with stock transferred to your branch appear in the dispatch queue.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Click "Dispatch to School"</strong>
+                        <p>The system automatically deducts stock from your branch and updates the order status to "Dispatched".</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 style="margin: 24px 0 16px 0;"><i class="fas fa-upload"></i> Upload Delivery Receipt</h3>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <strong>After Physical Delivery</strong>
+                        <p>Once the books are delivered to the school, obtain a signed delivery receipt or acknowledgment.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <strong>Upload Receipt</strong>
+                        <p>In the order details page, click "Upload Receipt" and select the file (PDF, JPG, or PNG).</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <strong>Confirm Upload</strong>
+                        <p>The receipt is saved with your name and timestamp. The Founder's Office will verify it later.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="tip-box">
+                <i class="fas fa-file-pdf"></i> <strong>Best Practice:</strong> Always upload a clear scan of the signed delivery receipt. This serves as proof of delivery and helps resolve any disputes.
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACKING GUIDE with LIVE ADMIN UPDATES -->
+    <div id="tracking-guide" class="user-card">
+        <div class="card-header">
+            <div class="role-icon school"><i class="fas fa-chart-line"></i></div>
+            <div>
+                <h2>Order Tracking & Status Meanings</h2>
+                <div class="role-tag">Understanding each step of your order</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p>Each order goes through several stages. Here's what each status means:</p>
+            <table class="glossary-table">
+                <tr><td><strong>Order Placed</strong></td><td>Your order has been submitted and is waiting for Founder's Office approval.</td></tr>
+                <tr><td><strong>Order Approved</strong></td><td>Founder's Office has reviewed and approved your order. Stock sourcing begins.</td></tr>
+                <tr><td><strong>Order Disapproved</strong></td><td>Founder's Office has rejected the order. A reason is provided.</td></tr>
+                <tr><td><strong>Stock Transfer Created</strong></td><td>Books are being moved from a warehouse to your local branch.</td></tr>
+                <tr><td><strong>Stock Transfer Completed</strong></td><td>Books have arrived at your local branch and are ready for dispatch.</td></tr>
+                <tr><td><strong>Dispatched to School</strong></td><td>Books are on the way to your school address.</td></tr>
+                <tr><td><strong>Delivered</strong></td><td>Books have been delivered to your school.</td></tr>
+                <tr><td><strong>Receipt Uploaded</strong></td><td>Delivery receipt has been uploaded by the Branch Inventory Manager.</td></tr>
+                <tr><td><strong>Completed</strong></td><td>Order is fully processed and receipt verified by Founder's Office.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- LIVE ADMIN UPDATES SECTION - NEW -->
+    <div id="live-updates" class="user-card">
+        <div class="card-header">
+            <div class="role-icon admin"><i class="fas fa-bell"></i></div>
+            <div>
+                <h2>Live Admin Updates Feature</h2>
+                <div class="role-tag">Real-time order status visibility</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p>When the Founder's Office takes action on an order, School Operations Managers see the update instantly in their dashboard. No refresh needed!</p>
+            
+            <div class="timeline-example">
+                <h4><i class="fas fa-eye"></i> What School Ops Managers See:</h4>
+                <div class="timeline-item">
+                    <span class="timeline-time">10:30 AM</span>
+                    <span class="timeline-dot"></span>
+                    <span><strong>Order #1001</strong> - Status: <span class="status-badge status-pending">Pending Approval</span></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">10:35 AM</span>
+                    <span class="timeline-dot"></span>
+                    <span><strong>Order #1001</strong> - Status: <span class="status-badge status-approved">Approved</span> <i class="fas fa-check-circle" style="color: #2e7d32;"></i> (Decision by Founder's Office)</span>
+                </div>
+            </div>
+
+            <div class="update-box">
+                <i class="fas fa-sync-alt"></i> <strong>Real-time Updates:</strong>
+                <ul style="margin-top: 12px; margin-left: 20px;">
+                    <li>When an order is <strong>Approved</strong> - School sees "Approved" status immediately</li>
+                    <li>When an order is <strong>Disapproved</strong> - School sees "Disapproved" with reason</li>
+                    <li>Live notifications appear in the dashboard without manual refresh</li>
+                    <li>Email notifications are also sent for major status changes</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> If you are a School Operations Manager, keep your dashboard open to see real-time updates as soon as the Founder's Office reviews your order.
+            </div>
+        </div>
+    </div>
+
+    <!-- RECEIPT WORKFLOW -->
+    <div id="receipt-guide" class="user-card">
+        <div class="card-header">
+            <div class="role-icon admin"><i class="fas fa-receipt"></i></div>
+            <div>
+                <h2>Receipt Upload & Verification Process</h2>
+                <div class="role-tag">How delivery is documented and verified</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <p>The receipt upload process ensures accountability and provides a clear audit trail for every order.</p>
+            
+            <h3 style="margin: 20px 0 12px 0;">How It Works:</h3>
+            <ol style="margin-left: 24px; margin-bottom: 20px;">
+                <li>Branch Inventory Manager dispatches the order to the school</li>
+                <li>Upon physical delivery, the school staff signs a delivery acknowledgment</li>
+                <li>Branch Inventory Manager uploads a scanned copy of the signed receipt to the system</li>
+                <li>Founder's Office reviews the uploaded receipt to confirm delivery</li>
+                <li>After confirmation, the order is marked as "Completed"</li>
+            </ol>
+
+            <div class="timeline-example">
+                <h4><i class="fas fa-clock"></i> Example Timeline with Receipt:</h4>
+                <div class="timeline-item">
+                    <span class="timeline-time">11:15 AM</span>
+                    <span>Order Dispatched by Branch Inventory Manager (Sneha Patil)</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">11:45 AM</span>
+                    <span>Receipt Uploaded by Branch Inventory Manager</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">12:10 PM</span>
+                    <span>Receipt Verified by Founder's Office</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-time">12:15 PM</span>
+                    <span>Order Completed</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Important:</strong> Orders cannot be marked as "Completed" without Founder's Office verification of the delivery receipt. This ensures all deliveries are properly documented.
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOSSARY & CONTACT -->
+    <div id="glossary" class="user-card">
+        <div class="card-header">
+            <div class="role-icon school"><i class="fas fa-book"></i></div>
+            <div>
+                <h2>Glossary & Support</h2>
+                <div class="role-tag">Key terms and how to get help</div>
+            </div>
+        </div>
+        <div class="card-body">
+            <h3>Key Terms</h3>
+            <table class="glossary-table">
+                <tr><td><strong>School Operations Manager</strong></td><td>School staff member responsible for placing and tracking workbook orders</td></tr>
+                <tr><td><strong>Founder's Office</strong></td><td>Administrative team that approves/disapproves orders and verifies receipts</td></tr>
+                <tr><td><strong>Branch Inventory Manager</strong></td><td>Staff member responsible for stock and dispatch at each branch location</td></tr>
+                <tr><td><strong>Branch</strong></td><td>Regional warehouse locations (Mumbai, Pune, Delhi, Bangalore)</td></tr>
+                <tr><td><strong>Stock Transfer</strong></td><td>Moving inventory between branches to fulfill orders</td></tr>
+                <tr><td><strong>Workbook</strong></td><td>Student practice books for various subjects and grades</td></tr>
+                <tr><td><strong>Order #</strong></td><td>Unique tracking number for each order</td></tr>
+            </table>
+
+            <div class="contact-info">
+                <i class="fas fa-envelope"></i>
+                <h3 style="margin: 12px 0 8px 0;">Need Help?</h3>
+                <p>For assistance with orders or technical issues, contact our support team:</p>
+                <p><strong>Email:</strong> <a href="mailto:omo_developer@onmyowntechnology.com" style="color: #f97316; text-decoration: none;">omo_developer@onmyowntechnology.com</a></p>
+                <p><strong>Response Time:</strong> Within 24 hours on business days</p>
+                <p style="margin-top: 12px; font-size: 0.85rem;">Please include your order number and school name for faster assistance.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-doc">
+        <i class="fas fa-copyright"></i> Workbook Operations Platform — User Manual Version 2.0 | Last Updated: March 2026
+        <br>For queries: <a href="mailto:omo_developer@onmyowntechnology.com" style="color: #f97316;">omo_developer@onmyowntechnology.com</a>
+    </div>
+</div>
+
+<button class="print-button no-print" onclick="window.print();">
+    <i class="fas fa-print"></i> Print / Save as PDF
+</button>
+
+<script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('.nav-btn').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
